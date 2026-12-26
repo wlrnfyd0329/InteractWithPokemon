@@ -26,6 +26,7 @@ public class ARObjectAction : MonoBehaviour
     void Update()
     {
         arObject = GetComponent<ARObjectController>().arObject;
+        if (!arObject) return;
         arAni = arObject.GetComponent<Animator>();
         aniDuration += Time.deltaTime;
         if(aniDuration >= 4f && !isMove && !GetComponent<ARObjectController>().isTouch) {
